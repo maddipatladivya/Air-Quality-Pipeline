@@ -1,0 +1,24 @@
+# NSAPH Air Quality Pipeline — Dependencies
+
+# Core data
+pandas>=2.0.0
+numpy>=1.24.0
+pyarrow>=12.0.0        
+
+# Geospatial
+geopandas>=0.14.0
+shapely>=2.0.0
+
+# API
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+
+# Scheduler
+apscheduler>=3.10.0
+
+# HTTP
+requests>=2.31.0
+
+# Stats (for regression output)
+statsmodels>=0.14.0
+scikit-learn>=1.3.0

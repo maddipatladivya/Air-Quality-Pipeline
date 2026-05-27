@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+
+  pipeline:
+    build: .
+    container_name: nsaph-pipeline
+    command: python scheduler/runner.py
+    volumes:
+      - ./data:/app/data
+      - ./metadata:/app/metadata
+      - ./scheduler:/app/scheduler
+    environment:
+      - MOCK_MODE=True
+      - PYTHONPATH=/app
+    restart: "no"
+
+  api:
+    build: .
+    container_name: nsaph-api
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./metadata:/app/metadata
+      - ./scheduler:/app/scheduler
+    environment:
+      - MOCK_MODE=True
+      - PYTHONPATH=/app
+    depends_on:
+      - pipeline
+    restart: unless-stopped

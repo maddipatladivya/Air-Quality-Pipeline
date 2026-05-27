@@ -1,0 +1,23 @@
+# Data files — never commit raw or processed data
+data/raw/
+data/processed/
+*.parquet
+*.csv
+
+# Audit database
+scheduler/audit.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

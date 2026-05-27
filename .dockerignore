@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+venv/
+data/raw/
+data/processed/
+*.parquet
+*.csv
+scheduler/audit.db
+.vscode/
+.DS_Store
+.git/
