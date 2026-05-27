@@ -1,0 +1,669 @@
+{
+  "metadata_version": "1.0.0",
+  "schema": "NSAPH-AQP",
+  "run_id": "PM25_36_2024_20260527_154406",
+  "generated_at": "2026-05-27T19:44:06.354619+00:00",
+  "dataset": {
+    "name": "Hudson Valley Air Quality \u2014 Analytic Dataset",
+    "description": "Daily PM2.5, Ozone, and NO2 measurements from EPA AQS monitoring stations across the Hudson Valley / New Paltz region (Ulster, Dutchess, Orange, Greene, Albany counties), linked to census tract-level demographic data from the American Community Survey.",
+    "project": "NSAPH \u2014 National Studies on Air Pollution and Health",
+    "data_hash_md5": "7ad7dd534e1dc3ebe9f2c6970f50c6e6"
+  },
+  "provenance": {
+    "primary_source": {
+      "name": "EPA Air Quality System (AQS)",
+      "url": "https://aqs.epa.gov/data/api",
+      "api_endpoint": "/dailyData/byState",
+      "parameters": {
+        "PM2.5": {
+          "code": "88101"
+        },
+        "Ozone": {
+          "code": "44201"
+        },
+        "NO2": {
+          "code": "42602"
+        }
+      },
+      "access_mode": "MOCK (synthetic data \u2014 real API key pending)"
+    },
+    "secondary_source": {
+      "name": "US Census Bureau \u2014 American Community Survey",
+      "url": "https://api.census.gov/data",
+      "tables": [
+        "B01003",
+        "B19013",
+        "B17001",
+        "B03002",
+        "B27010"
+      ],
+      "vintage": "2022 (5-year estimates)",
+      "access_mode": "MOCK (synthetic data)"
+    },
+    "geospatial_source": {
+      "name": "US Census TIGER/Line Shapefiles",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "year": 2022,
+      "crs": "EPSG:4326 (WGS84)"
+    }
+  },
+  "coverage": {
+    "geographic": {
+      "region": "Hudson Valley, New York",
+      "state": "New York (FIPS: 36)",
+      "counties": [
+        "Ulster (111)",
+        "Dutchess (027)",
+        "Orange (071)",
+        "Greene (039)",
+        "Albany (001)"
+      ],
+      "n_monitors": 5
+    },
+    "temporal": {
+      "start_date": "2024-01-01",
+      "end_date": "2024-12-31",
+      "years": [
+        2024,
+        2024
+      ],
+      "frequency": "daily"
+    },
+    "pollutants": [
+      "PM2.5"
+    ]
+  },
+  "dataset_stats": {
+    "n_rows": 1829,
+    "n_columns": 53,
+    "n_monitors": 5,
+    "n_tracts": 5,
+    "pct_missing_overall": 2.97
+  },
+  "variables": {
+    "date_local": {
+      "label": "Measurement Date",
+      "description": "Local calendar date of air quality observation",
+      "type": "date",
+      "format": "YYYY-MM-DD",
+      "source": "EPA AQS",
+      "defined": true
+    },
+    "state_code": {
+      "defined": false
+    },
+    "county_code": {
+      "defined": false
+    },
+    "site_number": {
+      "defined": false
+    },
+    "parameter_code": {
+      "defined": false
+    },
+    "parameter": {
+      "defined": false
+    },
+    "city_name": {
+      "defined": false
+    },
+    "latitude": {
+      "defined": false
+    },
+    "longitude": {
+      "defined": false
+    },
+    "units_of_measure": {
+      "defined": false
+    },
+    "sample_duration": {
+      "defined": false
+    },
+    "pollutant_standard": {
+      "defined": false
+    },
+    "observation_count": {
+      "defined": false
+    },
+    "observation_percent": {
+      "defined": false
+    },
+    "aqi": {
+      "defined": false
+    },
+    "monitor_id": {
+      "label": "Monitor Identifier",
+      "description": "Composite key: state_code-county_code-site_number",
+      "type": "string",
+      "source": "EPA AQS",
+      "example": "36-111-0003",
+      "defined": true
+    },
+    "county_name": {
+      "defined": false
+    },
+    "location_type": {
+      "defined": false
+    },
+    "arithmetic_mean_implausible_flag": {
+      "defined": false
+    },
+    "pm25_miss_flag": {
+      "label": "PM2.5 Missingness Flag",
+      "description": "1 if PM2.5 daily mean is missing for this station-day",
+      "type": "integer",
+      "values": {
+        "0": "observed",
+        "1": "missing"
+      },
+      "source": "Derived",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 0.0858,
+      "std": 0.2802,
+      "min": 0.0,
+      "max": 1.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0
+    },
+    "pm25_obs_completeness_pct": {
+      "label": "PM2.5 Monthly Observation Completeness",
+      "description": "Percentage of days with valid PM2.5 readings in calendar month",
+      "units": "%",
+      "type": "float",
+      "source": "Derived",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 91.4116,
+      "std": 4.8043,
+      "min": 82.8,
+      "max": 100.0,
+      "p25": 87.1,
+      "p50": 90.3,
+      "p75": 96.7
+    },
+    "pm25_daily_mean": {
+      "label": "PM2.5 Daily Mean Concentration",
+      "description": "Arithmetic mean of PM2.5 measurements for the calendar day",
+      "units": "\u00b5g/m\u00b3",
+      "type": "float",
+      "source": "EPA AQS \u2014 Parameter 88101",
+      "naaqs_standard": "35 \u00b5g/m\u00b3 (24-hr)",
+      "valid_range": [
+        0.0,
+        500.0
+      ],
+      "defined": true,
+      "n_non_null": 1672,
+      "n_missing": 157,
+      "pct_missing": 8.58,
+      "mean": 11.2776,
+      "std": 5.2899,
+      "min": 1.0,
+      "max": 29.8371,
+      "p25": 7.6479,
+      "p50": 11.2454,
+      "p75": 14.8507
+    },
+    "pm25_roll7d_mean": {
+      "label": "PM2.5 7-Day Rolling Mean",
+      "description": "Rolling 7-day mean concentration (min 4 obs required)",
+      "units": "\u00b5g/m\u00b3",
+      "type": "float",
+      "source": "Derived \u2014 EPA AQS",
+      "window_days": 7,
+      "min_periods": 4,
+      "defined": true,
+      "n_non_null": 1812,
+      "n_missing": 17,
+      "pct_missing": 0.93,
+      "mean": 11.2382,
+      "std": 2.4234,
+      "min": 3.4268,
+      "max": 20.0397,
+      "p25": 9.5151,
+      "p50": 11.1554,
+      "p75": 12.8368
+    },
+    "pm25_roll28d_mean": {
+      "label": "PM2.5 28-Day Rolling Mean",
+      "description": "Rolling 28-day mean concentration (min 21 obs required)",
+      "units": "\u00b5g/m\u00b3",
+      "type": "float",
+      "source": "Derived \u2014 EPA AQS",
+      "window_days": 28,
+      "min_periods": 21,
+      "defined": true,
+      "n_non_null": 1725,
+      "n_missing": 104,
+      "pct_missing": 5.69,
+      "mean": 11.1212,
+      "std": 1.5299,
+      "min": 7.7577,
+      "max": 16.2032,
+      "p25": 9.9986,
+      "p50": 10.863,
+      "p75": 12.0215
+    },
+    "pm25_roll365d_mean": {
+      "label": "PM2.5 365-Day Rolling Mean",
+      "description": "Rolling 365-day mean \u2014 proxy for long-term chronic exposure",
+      "units": "\u00b5g/m\u00b3",
+      "type": "float",
+      "source": "Derived \u2014 EPA AQS",
+      "window_days": 365,
+      "min_periods": 275,
+      "defined": true,
+      "n_non_null": 331,
+      "n_missing": 1498,
+      "pct_missing": 81.9,
+      "mean": 11.0887,
+      "std": 0.2823,
+      "min": 10.6339,
+      "max": 11.7082,
+      "p25": 10.851,
+      "p50": 11.0824,
+      "p75": 11.214
+    },
+    "pm25_annual_mean": {
+      "label": "PM2.5 Annual Mean",
+      "description": "Calendar year mean concentration per monitor",
+      "units": "\u00b5g/m\u00b3",
+      "type": "float",
+      "source": "Derived \u2014 EPA AQS",
+      "naaqs_standard": "12 \u00b5g/m\u00b3 (annual)",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 11.279,
+      "std": 0.2277,
+      "min": 11.0233,
+      "max": 11.6925,
+      "p25": 11.1284,
+      "p50": 11.2708,
+      "p75": 11.2795
+    },
+    "pm25_daily_z": {
+      "label": "PM2.5 Standardized Daily Value",
+      "description": "Z-score of daily mean (mean=0, SD=1) per monitor",
+      "units": "dimensionless",
+      "type": "float",
+      "source": "Derived \u2014 EPA AQS",
+      "use": "Regression covariate",
+      "defined": true,
+      "n_non_null": 1672,
+      "n_missing": 157,
+      "pct_missing": 8.58,
+      "mean": 0.0,
+      "std": 0.9988,
+      "min": -2.0524,
+      "max": 3.2546,
+      "p25": -0.7108,
+      "p50": -0.015,
+      "p75": 0.691
+    },
+    "pm25_naaqs_daily_exceed": {
+      "label": "PM2.5 NAAQS 24-Hour Exceedance Flag",
+      "description": "1 if daily PM2.5 exceeds EPA 24-hr standard of 35 \u00b5g/m\u00b3",
+      "type": "integer",
+      "values": {
+        "0": "within standard",
+        "1": "exceeds standard"
+      },
+      "source": "Derived \u2014 NAAQS 40 CFR Part 50",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0
+    },
+    "pm25_naaqs_annual_exceed": {
+      "label": "PM2.5 NAAQS Annual Exceedance Flag",
+      "description": "1 if annual mean PM2.5 exceeds EPA annual standard of 12 \u00b5g/m\u00b3",
+      "type": "integer",
+      "values": {
+        "0": "within standard",
+        "1": "exceeds standard"
+      },
+      "source": "Derived \u2014 NAAQS 40 CFR Part 50",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0
+    },
+    "year": {
+      "label": "Calendar Year",
+      "type": "integer",
+      "source": "Derived",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 2024.0,
+      "std": 0.0,
+      "min": 2024.0,
+      "max": 2024.0,
+      "p25": 2024.0,
+      "p50": 2024.0,
+      "p75": 2024.0
+    },
+    "month": {
+      "label": "Calendar Month",
+      "type": "integer",
+      "values": "1\u201312",
+      "source": "Derived",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 6.5167,
+      "std": 3.4507,
+      "min": 1.0,
+      "max": 12.0,
+      "p25": 4.0,
+      "p50": 7.0,
+      "p75": 10.0
+    },
+    "day_of_year": {
+      "defined": false
+    },
+    "week_of_year": {
+      "defined": false
+    },
+    "is_weekend": {
+      "label": "Weekend Indicator",
+      "type": "integer",
+      "values": {
+        "0": "weekday",
+        "1": "weekend"
+      },
+      "source": "Derived",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 0.2843,
+      "std": 0.4512,
+      "min": 0.0,
+      "max": 1.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 1.0
+    },
+    "season": {
+      "label": "Meteorological Season",
+      "type": "string",
+      "values": {
+        "DJF": "Winter",
+        "MAM": "Spring",
+        "JJA": "Summer",
+        "SON": "Fall"
+      },
+      "source": "Derived",
+      "defined": true
+    },
+    "geoid": {
+      "label": "Census Tract GEOID",
+      "description": "11-digit FIPS code: state(2) + county(3) + tract(6)",
+      "type": "string",
+      "source": "US Census TIGER/Line",
+      "example": "36111010100",
+      "defined": true
+    },
+    "tract_name": {
+      "defined": false
+    },
+    "pop_total": {
+      "label": "Census Tract Total Population",
+      "type": "integer",
+      "source": "ACS 5-Year Estimates (Table B01003)",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 5488.3379,
+      "std": 2598.9439,
+      "min": 890.0,
+      "max": 8420.0,
+      "p25": 4870.0,
+      "p50": 5920.0,
+      "p75": 7340.0
+    },
+    "pop_density_km2": {
+      "label": "Population Density",
+      "units": "persons/km\u00b2",
+      "type": "float",
+      "source": "ACS / TIGER",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 1994.5849,
+      "std": 1617.7322,
+      "min": 4.1,
+      "max": 4218.3,
+      "p25": 312.4,
+      "p50": 2341.8,
+      "p75": 3102.4
+    },
+    "median_hh_income": {
+      "label": "Median Household Income",
+      "units": "USD",
+      "type": "float",
+      "source": "ACS 5-Year Estimates (Table B19013)",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 44181.5746,
+      "std": 8502.71,
+      "min": 34200.0,
+      "max": 58300.0,
+      "p25": 38400.0,
+      "p50": 41300.0,
+      "p75": 48700.0
+    },
+    "pct_poverty": {
+      "label": "Percent Below Poverty Line",
+      "units": "%",
+      "type": "float",
+      "source": "ACS 5-Year Estimates (Table B17001)",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 23.3984,
+      "std": 7.257,
+      "min": 14.2,
+      "max": 32.7,
+      "p25": 15.6,
+      "p50": 26.4,
+      "p75": 28.1
+    },
+    "pct_white": {
+      "label": "Percent Non-Hispanic White",
+      "units": "%",
+      "type": "float",
+      "source": "ACS 5-Year Estimates (Table B03002)",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 55.0437,
+      "std": 22.0539,
+      "min": 28.3,
+      "max": 88.2,
+      "p25": 38.4,
+      "p50": 48.2,
+      "p75": 72.1
+    },
+    "pct_black": {
+      "label": "Percent Non-Hispanic Black or African American",
+      "units": "%",
+      "type": "float",
+      "source": "ACS 5-Year Estimates (Table B03002)",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 21.016,
+      "std": 13.8537,
+      "min": 2.4,
+      "max": 35.4,
+      "p25": 6.3,
+      "p50": 28.4,
+      "p75": 32.6
+    },
+    "pct_hispanic": {
+      "label": "Percent Hispanic or Latino",
+      "units": "%",
+      "type": "float",
+      "source": "ACS 5-Year Estimates (Table B03002)",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 17.0415,
+      "std": 8.807,
+      "min": 5.8,
+      "max": 31.2,
+      "p25": 11.8,
+      "p50": 14.3,
+      "p75": 22.1
+    },
+    "pct_asian": {
+      "defined": false
+    },
+    "pct_no_hs_diploma": {
+      "defined": false
+    },
+    "pct_college_degree": {
+      "defined": false
+    },
+    "pct_uninsured": {
+      "label": "Percent Without Health Insurance",
+      "units": "%",
+      "type": "float",
+      "source": "ACS 5-Year Estimates (Table B27010)",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 12.9215,
+      "std": 4.4739,
+      "min": 7.1,
+      "max": 19.3,
+      "p25": 10.2,
+      "p50": 11.2,
+      "p75": 16.8
+    },
+    "pct_renter_occupied": {
+      "defined": false
+    },
+    "urbanicity": {
+      "label": "Urbanicity Classification",
+      "type": "string",
+      "values": [
+        "urban",
+        "suburban",
+        "rural"
+      ],
+      "source": "NCHS Urban-Rural Classification",
+      "defined": true
+    },
+    "is_low_income_tract": {
+      "label": "Low-Income Tract Flag",
+      "description": "1 if tract poverty rate >= 20% (EPA EJ threshold)",
+      "type": "integer",
+      "values": {
+        "0": "not low-income",
+        "1": "low-income"
+      },
+      "source": "Derived \u2014 EPA Environmental Justice definition",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 0.5998,
+      "std": 0.4901,
+      "min": 0.0,
+      "max": 1.0,
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 1.0
+    },
+    "is_majority_nonwhite": {
+      "label": "Majority Non-White Tract Flag",
+      "description": "1 if percent white < 50%",
+      "type": "integer",
+      "values": {
+        "0": "majority white",
+        "1": "majority non-white"
+      },
+      "source": "Derived",
+      "defined": true,
+      "n_non_null": 1829,
+      "n_missing": 0,
+      "pct_missing": 0.0,
+      "mean": 0.5998,
+      "std": 0.4901,
+      "min": 0.0,
+      "max": 1.0,
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 1.0
+    },
+    "is_urban": {
+      "defined": false
+    }
+  },
+  "processing": {
+    "pipeline_version": "1.0.0",
+    "steps": [
+      "ingest: EPA AQS API fetch (mock mode)",
+      "clean: outlier removal, implausible value flagging",
+      "expand: complete daily time series per monitor",
+      "missingness: daily flags + monthly completeness %",
+      "exposure: rolling 7/28/365-day means, annual mean, z-score",
+      "naaqs: federal standard exceedance flags",
+      "temporal: season, year, month, week, weekend covariates",
+      "geo_link: spatial join to census tracts (GeoPandas)",
+      "demographics: ACS tract-level variables merged",
+      "equity_flags: low-income tract, majority non-white flags"
+    ],
+    "software": {
+      "python": "3.x",
+      "pandas": "3.0.3",
+      "geopandas": "1.x",
+      "fastapi": "0.x"
+    }
+  },
+  "update_log": [
+    {
+      "run_id": "PM25_36_2024_20260527_154406",
+      "timestamp": "2026-05-27T19:44:06.354619+00:00",
+      "status": "success",
+      "rows": 1829,
+      "note": "Initial pipeline run \u2014 synthetic data"
+    }
+  ]
+}

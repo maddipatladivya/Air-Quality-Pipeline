@@ -1,8 +1,4 @@
-# =============================================================================
-# main.py — FastAPI REST Endpoints
-# NSAPH Air Quality Pipeline
-# Harvard T.H. Chan School of Public Health
-#
+
 # Endpoints:
 #   GET  /                        — health check
 #   GET  /summary                 — dataset summary stats
@@ -13,7 +9,6 @@
 #   GET  /catalog                 — latest metadata catalog
 #   POST /pipeline/run            — trigger a pipeline run
 #   GET  /pipeline/status         — last run status from audit log
-# =============================================================================
 
 from fastapi import FastAPI, HTTPException, Query, BackgroundTasks
 from fastapi.responses import JSONResponse
@@ -44,8 +39,6 @@ app = FastAPI(
         "air quality data pipeline. Provides access to processed PM2.5, Ozone, "
         "and NO2 data for the Hudson Valley / New Paltz region, linked to "
         "census tract demographics.\n\n"
-        "**Institution**: Harvard T.H. Chan School of Public Health\n"
-        "**Department**: Biostatistics\n"
         "**Data source**: EPA AQS API + US Census ACS"
     ),
     version     = "1.0.0",
@@ -54,9 +47,9 @@ app = FastAPI(
 )
 
 
-# =============================================================================
+
 # DATA LOADER — loads processed parquet files into memory
-# =============================================================================
+
 
 _cache: dict = {}
 
@@ -93,9 +86,7 @@ def safe_dict(d: dict) -> dict:
     return out
 
 
-# =============================================================================
 # AUDIT LOG HELPER
-# =============================================================================
 
 def get_last_audit() -> Optional[dict]:
     """Retrieve the most recent audit log entry from SQLite."""
@@ -117,9 +108,7 @@ def get_last_audit() -> Optional[dict]:
     return None
 
 
-# =============================================================================
 # ROUTES
-# =============================================================================
 
 @app.get("/", tags=["Health"])
 def root():
@@ -133,7 +122,7 @@ def root():
     }
 
 
-# ── Dataset Summary ───────────────────────────────────────────────────────────
+# ── Dataset Summary 
 
 @app.get("/summary", tags=["Data"])
 def get_summary():
@@ -289,12 +278,12 @@ def get_exposure_timeseries(
     }
 
 
-# ── Environmental Justice Summary ─────────────────────────────────────────────
+# ── Environmental Summary ─────────────────────────────────────────────
 
 @app.get("/equity", tags=["Analysis"])
 def get_equity_summary():
     """
-    Environmental justice analysis: PM2.5 exposure by income and race.
+    Environmental analysis: PM2.5 exposure by income and race.
     Compares pollution burden across low-income vs high-income tracts
     and majority non-white vs majority white tracts.
     """

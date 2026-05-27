@@ -25,8 +25,7 @@ logger = logging.getLogger(__name__)
 
 
 # MOCK DATA GENERATOR
-# Mirrors the exact structure of real EPA AQS API responses
-# so swapping to real API requires zero changes downstream
+
 
 # Hudson Valley / New Paltz region monitoring stations
 # New Paltz (Ulster County) has no dedicated EPA monitor — nearest stations below
@@ -189,7 +188,7 @@ def fetch_real_aqs_data(
 
 # MAIN INGEST FUNCTION
 # Entry point called by the pipeline runner
-# 
+
 
 def ingest_pollutant(
     pollutant_name: str,
@@ -261,7 +260,7 @@ if __name__ == "__main__":
     print("NSAPH Ingest Module — Hudson Valley / New Paltz Region")
     print("="*60)
 
-    df = ingest_pollutant("PM2.5", state="36", year=2022, save=False)
+    df = ingest_pollutant("PM2.5", state="36", year=2025, save=False)
 
     print(f"\nShape:      {df.shape}")
     print(f"Columns:    {list(df.columns)}")

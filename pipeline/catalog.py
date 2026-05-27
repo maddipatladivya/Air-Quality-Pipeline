@@ -1,9 +1,7 @@
-# =============================================================================
+
 # catalog.py — JSON Metadata Schema & Data Catalog
 #
 # Documents every variable, its source, units, and update timestamps.
-# Supports research transparency and reproducibility.
-# =============================================================================
 
 import json
 import os
@@ -21,10 +19,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger(__name__)
 
 
-# =============================================================================
 # VARIABLE DICTIONARY
 # Defines every analytic variable with epidemiological metadata
-# =============================================================================
 
 VARIABLE_CATALOG = {
 
@@ -275,9 +271,8 @@ VARIABLE_CATALOG = {
 }
 
 
-# =============================================================================
+
 # CATALOG BUILDER
-# =============================================================================
 
 def build_catalog(
     df: pd.DataFrame,
@@ -451,7 +446,6 @@ def load_catalog(run_id: str) -> dict:
         return json.load(f)
 
 
-# =============================================================================
 # QUICK TEST
 # =============================================================================
 
@@ -473,7 +467,7 @@ if __name__ == "__main__":
     catalog = build_catalog(
         df        = df_geo,
         pollutants= ["PM2.5"],
-        year_range= (2022, 2022),
+        year_range= (2022, 2025),
         states    = ["36"],
         run_id    = "test_run_001"
     )
